@@ -6,6 +6,7 @@ vim.opt.backup=false
 vim.opt.swapfile=false
 vim.opt.autoread=true
 vim.opt.hidden=true
+vim.opt.fixeol=false
 
 -- display setting
 vim.opt.showcmd=true
