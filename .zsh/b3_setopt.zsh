@@ -1,5 +1,4 @@
 setopt correct
-setopt prompt_subst
 setopt ignore_eof
 setopt nobeep
 
