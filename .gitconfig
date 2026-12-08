@@ -2,9 +2,6 @@
     name = iPolyomino
     email = macbookpromacbookpromacbookpro@gmail.com
 
-[init]
-    defaultBranch = main
-
 [alias]
     co = checkout
     br = branch

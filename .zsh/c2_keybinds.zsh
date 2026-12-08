@@ -16,3 +16,8 @@ function ghq-fzf() {
 
 zle -N ghq-fzf
 bindkey '\C-g' ghq-fzf
+
+# fzf
+if command -v fzf >/dev/null 2>&1; then
+    source <(fzf --zsh)
+fi

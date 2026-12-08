@@ -8,8 +8,6 @@ fi
 # editor
 ln -sf ~/.dotfiles/.vimrc ~/.vimrc
 ln -sf ~/.dotfiles/.config/nvim ~/.config
-cp -i ~/.dotfiles/.spacemacs ~/.spacemacs
-ln -sf ~/.dotfiles/.rawemacs ~/.rawemacs
 ln -sf ~/.dotfiles/.emacs.el ~/.emacs.el
 
 # makefile
@@ -20,7 +18,6 @@ ln -sf ~/.dotfiles/.tmux.conf ~/.tmux.conf
 
 # zsh
 ln -sf ~/.dotfiles/.zshrc ~/.zshrc
-ln -sf ~/.dotfiles/.zshenv ~/.zshenv
 ln -sf ~/.dotfiles/.zsh ~
 
 # git

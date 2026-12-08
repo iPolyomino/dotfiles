@@ -10,17 +10,11 @@ alias grep="grep --color"
 
 alias ymd="date +%y%m%d"
 
-alias pu='pushd'
-alias po='popd'
-alias dirs='dirs -v'
-alias d='dirs'
-
-alias ed="emacs --daemon"
+alias edaemon="emacs --daemon"
 alias ekill="emacsclient -e '(kill-emacs)'"
 alias erestart="ekill && estart"
 alias ec="emacsclient -c"
 alias et="emacsclient -t"
-alias rawemacs="emacs -q -l ~/.rawemacs"
 
 alias g="git"
 alias v="nvim"

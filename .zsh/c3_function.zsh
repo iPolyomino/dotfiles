@@ -42,3 +42,22 @@ function estart() {
 function crontab() {
   [[ $@ =~ -[iel]*r ]] && echo '"r" not allowed' || command crontab "$@" ;
 }
+
+function opp() {
+    local item_id
+
+    op account get >/dev/null 2>&1 ||
+        eval "$(op signin)" ||
+        return
+
+    item_id=$(
+        op item list --categories LOGIN --format json \
+            | jq -r '.[] | "\(.id)\t\(.title)"' \
+            | fzf --delimiter=$'\t' --with-nth=2 \
+            | cut -f1
+    )
+
+    [[ -n $item_id ]] || return
+
+    op item get "$item_id" --reveal
+}
