@@ -1,4 +1,3 @@
-colors
 compinit
 
 function _update_vcs_info_msg() {

@@ -12,6 +12,7 @@ if [ -d /opt/homebrew ]; then
     export HOMEBREW_CELLAR="/opt/homebrew/Cellar"
     export HOMEBREW_REPOSITORY="/opt/homebrew"
     export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
+    FPATH="/opt/homebrew/share/zsh/site-functions:$FPATH"
 fi
 
 # Go
