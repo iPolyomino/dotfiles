@@ -4,12 +4,12 @@ zle -N edit-command-line
 bindkey '\C-x\C-e' edit-command-line
 
 function ghq-fzf() {
-    local selected_dir=$(ghq list | fzf --query="$LBUFFER")
+    local selected_dir
 
-    if [ -n "$selected_dir" ]; then
-        BUFFER="cd $(ghq root)/${selected_dir}"
-        zle accept-line
-    fi
+    selected_dir=$(ghq list --full-path |
+        fzf --query="$LBUFFER") || return
+
+    cd -- "$selected_dir" || return
 
     zle reset-prompt
 }
@@ -21,3 +21,15 @@ bindkey '\C-g' ghq-fzf
 if command -v fzf >/dev/null 2>&1; then
     source <(fzf --zsh)
 fi
+
+# Autosuggestions
+for file in \
+    /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh \
+    /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh \
+    /usr/local/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+do
+    if [ -r "$file" ]; then
+        source "$file"
+        break
+    fi
+done

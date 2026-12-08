@@ -1,7 +1,7 @@
 PROMPT="
-[%n@%m] %{${fg[yellow]}%}%~%{${reset_color}%}
-%(?.%{$fg[green]%}.%{$fg[blue]%})%(?!(*'-') <!(*;-;%)? <)%{${reset_color}%} "
+[%n@%m] %F{yellow}%~%f
+%(?.%F{green}.%F{blue})%(?!(*'-') <!(*;-;%)? <)%f "
 
 PROMPT2='[%n]> '
 
-SPROMPT="%{$fg[red]%}%{$suggest%}(*'~'%)? < Did you mean %B%r%b %{$fg[red]%}? [Yes!(y), No!(n),a,e]:${reset_color} "
+SPROMPT="%F{red}(*'~'%)? < Did you mean %B%r%b? [Yes!(y), No!(n),a,e]:%f "

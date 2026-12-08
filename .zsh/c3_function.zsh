@@ -1,30 +1,27 @@
-# fh - repeat history
-function fh() {
-    eval $( ([ -n "$ZSH_NAME" ] && fc -l 1 || history) | fzf +s --tac | sed 's/ *[0-9]* *//')
-}
-
 # fkill - kill process
 function fkill() {
-  pid=$(ps -ef | sed 1d | fzf -m | awk '{print $2}')
+    local pids
 
-  if [ "x$pid" != "x" ]
-  then
-    echo $pid | xargs kill -${1:-9}
-  fi
+    pids=$(ps -ef | sed 1d | fzf -m | awk '{print $2}') ||
+        return
+
+    if [ -n "$pids" ]; then
+        printf '%s\n' "$pids" | xargs kill "-${1:-TERM}"
+    fi
 }
 
-# fd - cd to selected directory
-function fd() {
-  local dir
-  dir=$(find ${1:-.} -path '*/\.*' -prune \
+# cfd - cd to selected directory
+function cfd() {
+    local dir
+    dir=$(find "${1:-.}" -path '*/\.*' -prune \
                   -o -type d -print 2> /dev/null | fzf +m) &&
-  cd "$dir"
+    cd "$dir"
 }
 
-# fda - including hidden directories
-function fda() {
+# cfda - including hidden directories
+function cfda() {
   local dir
-  dir=$(find ${1:-.} -type d 2> /dev/null | fzf +m) && cd "$dir"
+  dir=$(find "${1:-.}" -type d 2> /dev/null | fzf +m) && cd "$dir"
 }
 
 # estart - starting emacs daemon

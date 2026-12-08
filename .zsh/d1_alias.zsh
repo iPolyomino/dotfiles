@@ -27,10 +27,6 @@ alias lh="localhost >> /dev/null 2>&1 &"
 case ${OSTYPE} in
     darwin*)
         alias ls="ls -G"
-        alias gcc="gcc-14"
-        alias cc="gcc-14"
-        alias g++="g++-14"
-        alias c++="c++-14"
         ;;
     linux*)
         alias ls="ls --color=auto"
