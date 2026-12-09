@@ -1,3 +1,5 @@
+typeset -U path PATH fpath FPATH
+
 export EDITOR=vim
 export MAKEFILES="$HOME/.Makefile"
 
@@ -26,8 +28,7 @@ if [ -d "$HOME/.cargo/bin" ]; then
 fi
 
 # anyenv
-if [ -x "$HOME/.anyenv/bin/anyenv" ]; then
-    export PATH="$HOME/.anyenv/bin:$PATH"
+if command -v anyenv >/dev/null 2>&1; then
     eval "$(anyenv init -)"
 fi
 
