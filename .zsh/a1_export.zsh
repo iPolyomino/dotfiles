@@ -32,6 +32,12 @@ if command -v anyenv >/dev/null 2>&1; then
     eval "$(anyenv init -)"
 fi
 
+# n
+if command -v n >/dev/null 2>&1; then
+    export N_PREFIX="$HOME/.n"
+    export PATH="$N_PREFIX/bin:$PATH"
+fi
+
 # fzf
 if command -v rg >/dev/null 2>&1; then
     export FZF_DEFAULT_COMMAND='rg --files --hidden --glob "!.git"'
