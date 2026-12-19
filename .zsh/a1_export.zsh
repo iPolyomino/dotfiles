@@ -17,6 +17,11 @@ if [ -d /opt/homebrew ]; then
     FPATH="/opt/homebrew/share/zsh/site-functions:$FPATH"
 fi
 
+# codex
+if [ -d "$HOME/.local/bin" ]; then
+    export PATH="$HOME/.local/bin:$PATH"
+fi
+
 # Go
 if [ -d "$HOME/go/bin" ]; then
     export PATH="$PATH:$HOME/go/bin"
