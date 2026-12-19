@@ -167,9 +167,6 @@ workspace  8 output secondary
 workspace  9 output secondary
 workspace 10 output secondary
 
-# set wallpaper
-exec --no-startup-id feh --randomize --bg-scale ~/.config/i3/wallpapers/*
-
 # terminal
 bindsym Mod1+Control+1 exec pidof alacritty || alacritty -e tmux
 
@@ -185,5 +182,11 @@ bindsym $mod+backslash exec i3lock -i ~/.config/i3/wallpapers/wallpaper.png
 # resize and move a floating window
 bindsym Mod1+Control+apostrophe floating toggle, exec "wmctrl -i -r $(printf 0x%x $(xdotool getwindowfocus)) -e 0,0,0,800,600"
 
+# set wallpaper
+exec --no-startup-id feh --randomize --bg-scale ~/.config/i3/wallpapers/*
+
 # input method
 exec --no-startup-id fcitx5 -d
+
+# Keyboard repeat rate (delay: 200 ms, rate: 40 Hz)
+exec --no-startup-id xset r rate 200 40
